@@ -145,7 +145,7 @@ PLANTS_DATA = [
     },
     {
         "id": str(uuid.uuid4()),
-        "name_ru": Спирея японская",
+        "name_ru": "Спирея японская",
         "name_en": "Japanese Spirea",
         "name_kz": "Жапон спиреясы",
         "name_latin": "Spiraea japonica",
