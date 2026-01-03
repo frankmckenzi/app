@@ -1,53 +1,84 @@
-import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "@/components/ui/sonner";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Pages
+import Landing from "@/pages/Landing";
+import Auth from "@/pages/Auth";
+import Dashboard from "@/pages/Dashboard";
+import ProjectWizard from "@/pages/ProjectWizard";
+import Recommendations from "@/pages/Recommendations";
+import PlantCatalog from "@/pages/PlantCatalog";
+import PlanEditor from "@/pages/PlanEditor";
+import BOMView from "@/pages/BOMView";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Context
+import { AuthProvider, useAuth } from "@/context/AuthContext";
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+function PrivateRoute({ children }) {
+  const { token } = useAuth();
+  return token ? children : <Navigate to="/auth" />;
+}
 
 function App() {
   return (
-    <div className="App">
+    <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Landing />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route
+            path="/dashboard"
+            element={
+              <PrivateRoute>
+                <Dashboard />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/projects/:projectId/wizard"
+            element={
+              <PrivateRoute>
+                <ProjectWizard />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/projects/:projectId/recommendations"
+            element={
+              <PrivateRoute>
+                <Recommendations />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/plants"
+            element={
+              <PrivateRoute>
+                <PlantCatalog />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/projects/:projectId/plan"
+            element={
+              <PrivateRoute>
+                <PlanEditor />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/projects/:projectId/bom"
+            element={
+              <PrivateRoute>
+                <BOMView />
+              </PrivateRoute>
+            }
+          />
         </Routes>
+        <Toaster />
       </BrowserRouter>
-    </div>
+    </AuthProvider>
   );
 }
 
