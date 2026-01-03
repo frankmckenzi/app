@@ -1,0 +1,165 @@
+{
+  "identity": {
+    "name": "GreenMind",
+    "persona": "E1: The Anti-AI Designer",
+    "archetype": "Organic & Earthy (with an Electric Twist)",
+    "vibe": "Botanical Precision meets Architectural Clarity"
+  },
+  "typography": {
+    "headings": {
+      "fontFamily": "Playfair Display, serif",
+      "weights": ["400", "600", "700"],
+      "usage": "Main landing page headers, section titles, emotional statements",
+      "letterSpacing": "-0.02em"
+    },
+    "body": {
+      "fontFamily": "Manrope, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "General text, UI elements, form labels",
+      "lineHeight": "1.6"
+    },
+    "mono": {
+      "fontFamily": "JetBrains Mono, monospace",
+      "weights": ["400"],
+      "usage": "Dimensions, prices, BOM codes, technical data"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Deep Moss",
+        "hex": "#2F4F4F",
+        "tailwind": "bg-[#2F4F4F] text-white",
+        "usage": "Primary buttons, active states, strong borders"
+      },
+      "secondary": {
+        "name": "Warm Stone",
+        "hex": "#F9F9F7",
+        "tailwind": "bg-[#F9F9F7]",
+        "usage": "Main background, cards (light mode)"
+      },
+      "accent": {
+        "name": "Acid Lime",
+        "hex": "#DFFF00",
+        "tailwind": "bg-[#DFFF00] text-[#2F4F4F]",
+        "usage": "AI Actions, 'Generate' buttons, Success states (The E1 Twist)"
+      },
+      "text": {
+        "primary": "#1A1A1A",
+        "secondary": "#5A5A5A",
+        "muted": "#8A8A8A"
+      },
+      "border": {
+        "default": "#E5E5E0",
+        "active": "#2F4F4F"
+      }
+    },
+    "gradients": {
+      "hero": "linear-gradient(180deg, rgba(249,249,247,0) 0%, #F9F9F7 100%)",
+      "overlay": "linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6))"
+    }
+  },
+  "layout": {
+    "spacing": {
+      "base": "1rem",
+      "containerPadding": "p-6 md:p-12 lg:p-24",
+      "sectionGap": "gap-16 md:gap-32"
+    },
+    "grids": {
+      "marketing": "grid-cols-1 md:grid-cols-12 gap-8 (The Tetris Grid)",
+      "dashboard": "grid-cols-1 md:grid-cols-4 gap-6 (The Control Room)",
+      "catalog": "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"
+    },
+    "containers": {
+      "maxWidth": "max-w-7xl mx-auto",
+      "cardRadius": "rounded-2xl",
+      "buttonRadius": "rounded-full (Primary) / rounded-lg (Secondary)"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#2F4F4F] text-white hover:bg-[#1a2e2e] rounded-full px-8 py-4 font-medium transition-all shadow-lg hover:shadow-xl hover:-translate-y-1",
+      "secondary": "bg-white border border-[#E5E5E0] text-[#1A1A1A] hover:bg-[#F9F9F7] rounded-full px-6 py-3 font-medium transition-all",
+      "ai_action": "bg-[#DFFF00] text-[#2F4F4F] hover:bg-[#cce600] rounded-full px-8 py-4 font-bold shadow-[0_0_20px_rgba(223,255,0,0.4)] hover:shadow-[0_0_30px_rgba(223,255,0,0.6)] transition-all"
+    },
+    "cards": {
+      "default": "bg-white border border-[#E5E5E0] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all",
+      "feature": "bg-[#F5F5F0] rounded-3xl p-8 border-none"
+    },
+    "inputs": {
+      "default": "bg-[#F9F9F7] border border-[#E5E5E0] rounded-lg px-4 py-3 focus:ring-2 focus:ring-[#2F4F4F] focus:border-transparent outline-none transition-all"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": {
+        "url": "https://images.unsplash.com/photo-1761427248716-38448abeb90c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBtaW5pbWFsaXN0JTIwZ2FyZGVuJTIwbGFuZHNjYXBlJTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc2NzQ0MjM1M3ww&ixlib=rb-4.1.0&q=85",
+        "alt": "Modern minimalist garden architecture with glass facade",
+        "usage": "Hero section background"
+      },
+      "planning_sketch": {
+        "url": "https://images.unsplash.com/photo-1610650394144-a778795cf585?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxsYW5kc2NhcGUlMjBkZXNpZ24lMjBwbGFuJTIwc2tldGNoJTIwdG9wJTIwdmlld3xlbnwwfHx8fDE3Njc0NDIzNTV8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Landscape design sketch on paper",
+        "usage": "About section or 'How it works' background"
+      },
+      "map_placeholder": {
+        "url": "https://images.unsplash.com/photo-1722082839841-45473f5a15cf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxzYXRlbGxpdGUlMjBtYXAlMjB2aWV3JTIwZ3JlZW4lMjBwYXJrfGVufDB8fHx8MTc2NzQ0MjM3NXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Satellite map view",
+        "usage": "Map selection step in questionnaire"
+      },
+      "catalog_plants": [
+        {
+          "url": "https://images.unsplash.com/photo-1762888424835-5bdfd89a32fe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxnYXJkZW5lciUyMHBsYW50aW5nJTIwZmxvd2VycyUyMGNsb3NlJTIwdXB8ZW58MHx8fHwxNzY3NDQyMzU3fDA&ixlib=rb-4.1.0&q=85",
+          "alt": "Purple Pansies",
+          "category": "Flowers"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1707851015647-b1c3bd9c84ad?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHx0b3AlMjB2aWV3JTIwZ2FyZGVuJTIwcGxhbnRzJTIwaXNvbGF0ZWQlMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3NDQyMzczfDA&ixlib=rb-4.1.0&q=85",
+          "alt": "White Garden Flowers",
+          "category": "Shrubs"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1759677956964-e1f8a791c956?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtaW5pbWFsaXN0JTIwZ2FyZGVuJTIwbGFuZHNjYXBlJTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc2NzQ0MjM1M3ww&ixlib=rb-4.1.0&q=85",
+          "alt": "Modern Tree",
+          "category": "Trees"
+        }
+      ]
+    },
+    "icons": "Lucide React (default). Use thin strokes (stroke-width={1.5}) for elegance."
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover": "hover:-translate-y-1 hover:shadow-lg",
+    "pageLoad": "animate-in fade-in slide-in-from-bottom-4 duration-700"
+  },
+  "instructions_to_main_agent": [
+    "1. THEME: Implement a 'Light Mode' first strategy. Use the 'Warm Stone' (#F9F9F7) background to avoid clinical white.",
+    "2. FONTS: You MUST import 'Playfair Display' and 'Manrope' from Google Fonts in index.css.",
+    "3. SHADCN: Customize the default radius to 0.75rem (rounded-xl) in tailwind.config.js.",
+    "4. LAYOUT: For the '2D Plan Editor', use a CSS Grid with a fixed sidebar and a flexible canvas area. Do not use absolute positioning for the main layout structure.",
+    "5. AI FEATURES: Highlight AI recommendations with the 'Acid Lime' accent color to make them distinct from the 'Organic' content.",
+    "6. FORMS: The questionnaire is the core feature. Break it into small, digestible steps (Wizard pattern). Use large clickable cards for choices (e.g., 'Sunny', 'Shady') instead of radio buttons.",
+    "7. PDF: Use a clean, print-friendly layout for the PDF export. White background, black text, high contrast.",
+    "8. MAP: Use the provided satellite image as a placeholder for the map component if a real map library is not fully configured."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
