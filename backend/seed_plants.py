@@ -1,0 +1,353 @@
+import asyncio
+import uuid
+from motor.motor_asyncio import AsyncIOMotorClient
+import os
+from dotenv import load_dotenv
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')
+
+mongo_url = os.environ['MONGO_URL']
+client = AsyncIOMotorClient(mongo_url)
+db = client[os.environ['DB_NAME']]
+
+# Sample plants data for Kazakhstan climate
+PLANTS_DATA = [
+    # Trees
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Береза повислая",
+        "name_en": "Silver Birch",
+        "name_kz": "Қайың",
+        "name_latin": "Betula pendula",
+        "type": "tree",
+        "height_m": 15.0,
+        "spread_m": 8.0,
+        "hardiness_zone": "2-7",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy", "sandy"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun",
+        "evergreen": False,
+        "bloom_period": "spring",
+        "care_level": "low",
+        "styles": ["contemporary", "natural", "minimalist"],
+        "price": 15000.0,
+        "description": "Устойчивое растение с белой корой, идеально для казахстанского климата"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Сосна обыкновенная",
+        "name_en": "Scots Pine",
+        "name_kz": "Қарағай",
+        "name_latin": "Pinus sylvestris",
+        "type": "tree",
+        "height_m": 20.0,
+        "spread_m": 10.0,
+        "hardiness_zone": "3-7",
+        "drought_tolerance": "high",
+        "soil_type": ["sandy", "loamy"],
+        "ph_range": "5.0-7.0",
+        "sun_requirement": "full sun",
+        "evergreen": True,
+        "bloom_period": "spring",
+        "care_level": "low",
+        "styles": ["natural", "formal"],
+        "price": 18000.0,
+        "description": "Вечнозеленое дерево, очень зимостойкое"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Яблоня ягодная",
+        "name_en": "Crabapple",
+        "name_kz": "Жабайы алма",
+        "name_latin": "Malus baccata",
+        "type": "tree",
+        "height_m": 8.0,
+        "spread_m": 6.0,
+        "hardiness_zone": "2-6",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy", "clay"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun to partial shade",
+        "evergreen": False,
+        "bloom_period": "spring",
+        "care_level": "medium",
+        "styles": ["cottage", "contemporary"],
+        "price": 12000.0,
+        "description": "Декоративное дерево с красивым цветением"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Рябина обыкновенная",
+        "name_en": "Rowan",
+        "name_kz": "Шетен",
+        "name_latin": "Sorbus aucuparia",
+        "type": "tree",
+        "height_m": 12.0,
+        "spread_m": 7.0,
+        "hardiness_zone": "3-6",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy"],
+        "ph_range": "5.5-7.0",
+        "sun_requirement": "full sun",
+        "evergreen": False,
+        "bloom_period": "late spring",
+        "care_level": "low",
+        "styles": ["natural", "cottage"],
+        "price": 10000.0,
+        "description": "Неприхотливое дерево с яркими ягодами"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Клен остролистный",
+        "name_en": "Norway Maple",
+        "name_kz": "Үйеңкі",
+        "name_latin": "Acer platanoides",
+        "type": "tree",
+        "height_m": 18.0,
+        "spread_m": 12.0,
+        "hardiness_zone": "3-7",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy", "clay"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun to partial shade",
+        "evergreen": False,
+        "bloom_period": "spring",
+        "care_level": "low",
+        "styles": ["formal", "contemporary"],
+        "price": 16000.0,
+        "description": "Крупное теневое дерево с яркой осенней листвой"
+    },
+    
+    # Shrubs
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Сирень обыкновенная",
+        "name_en": "Common Lilac",
+        "name_kz": "Лейлақ",
+        "name_latin": "Syringa vulgaris",
+        "type": "shrub",
+        "height_m": 3.0,
+        "spread_m": 2.5,
+        "hardiness_zone": "3-7",
+        "drought_tolerance": "high",
+        "soil_type": ["loamy"],
+        "ph_range": "6.5-7.5",
+        "sun_requirement": "full sun",
+        "evergreen": False,
+        "bloom_period": "late spring",
+        "care_level": "low",
+        "styles": ["cottage", "traditional"],
+        "price": 5000.0,
+        "description": "Ароматный кустарник, очень популярен в Казахстане"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": Спирея японская",
+        "name_en": "Japanese Spirea",
+        "name_kz": "Жапон спиреясы",
+        "name_latin": "Spiraea japonica",
+        "type": "shrub",
+        "height_m": 1.2,
+        "spread_m": 1.5,
+        "hardiness_zone": "4-8",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy", "sandy"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun to partial shade",
+        "evergreen": False,
+        "bloom_period": "summer",
+        "care_level": "low",
+        "styles": ["contemporary", "minimalist"],
+        "price": 3500.0,
+        "description": "Компактный кустарник с розовыми цветами"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Чубушник",
+        "name_en": "Mock Orange",
+        "name_kz": "Чубушник",
+        "name_latin": "Philadelphus coronarius",
+        "type": "shrub",
+        "height_m": 2.5,
+        "spread_m": 2.0,
+        "hardiness_zone": "4-8",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun to partial shade",
+        "evergreen": False,
+        "bloom_period": "early summer",
+        "care_level": "low",
+        "styles": ["cottage", "traditional"],
+        "price": 4500.0,
+        "description": "Белые ароматные цветы, неприхотливый"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Барбарис Тунберга",
+        "name_en": "Japanese Barberry",
+        "name_kz": "Жапон барбарисі",
+        "name_latin": "Berberis thunbergii",
+        "type": "shrub",
+        "height_m": 1.5,
+        "spread_m": 1.5,
+        "hardiness_zone": "4-8",
+        "drought_tolerance": "high",
+        "soil_type": ["loamy", "sandy"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun",
+        "evergreen": False,
+        "bloom_period": "spring",
+        "care_level": "low",
+        "styles": ["contemporary", "formal"],
+        "price": 4000.0,
+        "description": "Красная листва, отлично для живой изгороди"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Кизильник блестящий",
+        "name_en": "Cotoneaster",
+        "name_kz": "Кизильник",
+        "name_latin": "Cotoneaster lucidus",
+        "type": "shrub",
+        "height_m": 2.0,
+        "spread_m": 1.5,
+        "hardiness_zone": "3-7",
+        "drought_tolerance": "high",
+        "soil_type": ["loamy", "sandy"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun to partial shade",
+        "evergreen": False,
+        "bloom_period": "spring",
+        "care_level": "low",
+        "styles": ["formal", "contemporary"],
+        "price": 3000.0,
+        "description": "Устойчивый кустарник для живой изгороди"
+    },
+    
+    # Perennials
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Пион травянистый",
+        "name_en": "Herbaceous Peony",
+        "name_kz": "Шөпшөп",
+        "name_latin": "Paeonia lactiflora",
+        "type": "perennial",
+        "height_m": 0.8,
+        "spread_m": 0.8,
+        "hardiness_zone": "3-8",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy"],
+        "ph_range": "6.5-7.5",
+        "sun_requirement": "full sun to partial shade",
+        "evergreen": False,
+        "bloom_period": "late spring",
+        "care_level": "medium",
+        "styles": ["cottage", "traditional"],
+        "price": 2500.0,
+        "description": "Роскошные цветы, очень популярны в Казахстане"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Ирис сибирский",
+        "name_en": "Siberian Iris",
+        "name_kz": "Сібір ирисі",
+        "name_latin": "Iris sibirica",
+        "type": "perennial",
+        "height_m": 0.9,
+        "spread_m": 0.6,
+        "hardiness_zone": "3-8",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy", "clay"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun to partial shade",
+        "evergreen": False,
+        "bloom_period": "early summer",
+        "care_level": "low",
+        "styles": ["natural", "contemporary"],
+        "price": 1500.0,
+        "description": "Элегантные синие цветы, зимостойкий"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Хоста",
+        "name_en": "Hosta",
+        "name_kz": "Хоста",
+        "name_latin": "Hosta spp.",
+        "type": "perennial",
+        "height_m": 0.5,
+        "spread_m": 0.8,
+        "hardiness_zone": "3-9",
+        "drought_tolerance": "low",
+        "soil_type": ["loamy"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "partial shade to shade",
+        "evergreen": False,
+        "bloom_period": "summer",
+        "care_level": "low",
+        "styles": ["contemporary", "minimalist"],
+        "price": 1800.0,
+        "description": "Декоративная листва, отлично для тенистых мест"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Лилейник",
+        "name_en": "Daylily",
+        "name_kz": "Күндізгі лилия",
+        "name_latin": "Hemerocallis spp.",
+        "type": "perennial",
+        "height_m": 0.7,
+        "spread_m": 0.6,
+        "hardiness_zone": "3-9",
+        "drought_tolerance": "high",
+        "soil_type": ["loamy", "sandy"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun",
+        "evergreen": False,
+        "bloom_period": "summer",
+        "care_level": "low",
+        "styles": ["cottage", "contemporary"],
+        "price": 1200.0,
+        "description": "Неприхотливый и длительно цветущий"
+    },
+    {
+        "id": str(uuid.uuid4()),
+        "name_ru": "Флокс метельчатый",
+        "name_en": "Garden Phlox",
+        "name_kz": "Бақшалық флоксі",
+        "name_latin": "Phlox paniculata",
+        "type": "perennial",
+        "height_m": 1.0,
+        "spread_m": 0.6,
+        "hardiness_zone": "4-8",
+        "drought_tolerance": "moderate",
+        "soil_type": ["loamy"],
+        "ph_range": "6.0-7.5",
+        "sun_requirement": "full sun to partial shade",
+        "evergreen": False,
+        "bloom_period": "summer",
+        "care_level": "medium",
+        "styles": ["cottage", "traditional"],
+        "price": 1000.0,
+        "description": "Ароматные яркие цветы"
+    }
+]
+
+async def seed_plants():
+    """
+    Seed the database with sample plant data
+    """
+    # Clear existing plants
+    await db.plants.delete_many({})
+    
+    # Insert new plants
+    await db.plants.insert_many(PLANTS_DATA)
+    
+    print(f"Successfully seeded {len(PLANTS_DATA)} plants")
+
+if __name__ == "__main__":
+    asyncio.run(seed_plants())
+    client.close()
